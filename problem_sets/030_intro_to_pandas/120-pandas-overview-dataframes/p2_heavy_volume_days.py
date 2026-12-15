@@ -7,7 +7,7 @@ Task: fill in the function heavy_volume_days.
 To check your work, type:
     python p2_heavy_volume_days.py AAPL 70000000
 
-It should print what heavy_volume_days returned: the days on which more than 70 million AAPL shares traded:
+It should print what heavy_volume_days returned: the days on which at least 70 million AAPL shares traded:
               date   close     volume
     6   2025-09-10  226.79   83440800
     13  2025-09-19  245.50  163741300
@@ -26,7 +26,7 @@ PRICES = Path(__file__).parent / "prices.csv"
 def heavy_volume_days(
     prices_df: pd.DataFrame, ticker: str, min_volume: int
 ) -> pd.DataFrame:
-    """Return the days on which more than min_volume shares of ticker traded.
+    """Return the days on which at least min_volume shares of ticker traded.
 
     Args:
         prices_df: one row per stock per day, with the columns ticker, date, close
@@ -35,7 +35,7 @@ def heavy_volume_days(
         min_volume: a number of shares.
 
     Returns:
-        The rows of prices_df for ticker whose volume is above min_volume,
+        The rows of prices_df for ticker whose volume is min_volume or more,
         in the order they had in prices_df, with only the columns date, close and volume.
 
     Example:

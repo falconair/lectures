@@ -50,9 +50,24 @@ def stock_features(prices_df: pd.DataFrame) -> pd.DataFrame:
             beta            the covariance of the stock's daily return with
                             the market return, divided by the variance of
                             the market return
-        For example, TSLA's row is vol 0.0282, avg_range 0.0365,
-        avg_dollar_vol 37571290517 and beta 2.99: on a typical day TSLA
-        moved about three times as much as the average of the six stocks.
+
+    Example:
+        prices_df = pd.DataFrame({
+            "date": pd.to_datetime(["2025-09-02", "2025-09-02", "2025-09-03",
+                                    "2025-09-03", "2025-09-04", "2025-09-04"]),
+            "ticker": ["WILD", "CALM", "WILD", "CALM", "WILD", "CALM"],
+            "high": [110.0, 21.0, 165.0, 21.0, 82.5, 21.0],
+            "low": [90.0, 19.0, 135.0, 19.0, 67.5, 19.0],
+            "close": [100.0, 20.0, 150.0, 20.0, 75.0, 20.0],
+            "volume": [3000, 500, 2000, 500, 4000, 500]})
+        stock_features(prices_df)
+    returns
+                     vol  avg_range  avg_dollar_vol  beta
+        ticker
+        CALM    0.000000        0.1         10000.0   0.0
+        WILD    0.707107        0.2        300000.0   2.0
+    WILD's daily returns are +50% and -50%, CALM's are 0, so the market
+    returns are +25% and -25%: WILD moved twice as much as the market.
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 

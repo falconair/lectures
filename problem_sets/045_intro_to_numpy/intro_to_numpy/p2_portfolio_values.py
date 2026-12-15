@@ -5,14 +5,17 @@ Practises: columns of data as a matrix, and the dot product.
 Task: fill in the functions ticker_closes and portfolio_values.
 
 To check your work, type:
-    python p2_portfolio_values.py KO
+    python p2_portfolio_values.py
 
-It should print the first three values each function returned:
-    ticker_closes: [69.06 68.99 68.25]
-    portfolio_values: [19895.5  19875.94 20090.07]
+It should print, for the first three dates, what ticker_closes returned for each
+stock and what portfolio_values returned for 10 AAPL, 100 F and 40 KO:
+                  AAPL      F     KO  portfolio_values
+    date
+    2025-09-02  229.72  11.72  69.06            6231.6
+    2025-09-03  238.47  11.62  68.99            6306.3
+    2025-09-04  239.78  11.68  68.25            6295.8
 """
 
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +23,8 @@ import pandas as pd
 
 # prices.csv sits in the same folder as this file, wherever you run it from
 PRICES = Path(__file__).parent / "prices.csv"
+TICKERS = ["AAPL", "F", "KO"]
+SHARES = [10, 100, 40]  # the portfolio: 10 shares of AAPL, 100 of F and 40 of KO
 
 
 def ticker_closes(closes: np.ndarray, tickers: list[str], ticker: str) -> np.ndarray:
@@ -69,15 +74,14 @@ def portfolio_values(closes: np.ndarray, shares: list[int]) -> np.ndarray:
 
 # ---- do not change anything below this line --------------------------------
 if __name__ == "__main__":
-    ticker = sys.argv[1]
     prices_df = pd.read_csv(PRICES)
-    closes_df = prices_df.pivot(index="date", columns="ticker", values="close")
+    closes_df = prices_df.pivot(index="date", columns="ticker", values="close")[TICKERS]
     closes = closes_df.to_numpy()
-    tickers = list(closes_df.columns)
-    # the number of shares of AAPL, AMZN, F, GME, JPM, KO, MSFT, NVDA, TSLA, XOM
-    shares = [10, 20, 100, 50, 5, 40, 2, 10, 1, 30]
-    print("ticker_closes:", ticker_closes(closes, tickers, ticker)[:3])
-    print("portfolio_values:", portfolio_values(closes, shares)[:3])
+    table = pd.DataFrame(index=closes_df.index)
+    for ticker in TICKERS:
+        table[ticker] = ticker_closes(closes, TICKERS, ticker)
+    table["portfolio_values"] = portfolio_values(closes, SHARES)
+    print(table.head(3).round(2).to_string())
 
 # NOTES
 #   Not in the lecture: tickers.index("F") gives the position of "F" in the list.

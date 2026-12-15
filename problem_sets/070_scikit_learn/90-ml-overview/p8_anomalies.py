@@ -48,14 +48,26 @@ def find_anomalies(features_df: pd.DataFrame, share: float) -> pd.Series:
     anomaly and 1 for a usual row.
 
     Args:
-        features_df: one row per stock, with the FEATURES columns only.
+        features_df: one row per stock, with only the columns to look at.
         share: the share of the stocks to mark, from 0.0 to 0.5.
 
     Returns:
         A Series with the same index as features_df: True for each stock
-        that is an anomaly, False for the others. For example, with the
-        493 stocks of features.csv and a share of 0.02, 10 stocks are True.
-        One is QURE, whose price rose 243% in the month (total_ret 2.432).
+        that is an anomaly, False for the others.
+
+    Example:
+        features_df = pd.DataFrame({"vol": [0.01, 0.02, 0.01, 0.02, 0.20],
+                                    "total_ret": [0.01, -0.02, 0.03, 0.00, 2.40]})
+        find_anomalies(features_df, 0.2)
+    returns
+        0    False
+        1    False
+        2    False
+        3    False
+        4     True
+        dtype: bool
+    A share of 0.2 marks one stock in five: the last one, whose price rose
+    240% in the month.
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 

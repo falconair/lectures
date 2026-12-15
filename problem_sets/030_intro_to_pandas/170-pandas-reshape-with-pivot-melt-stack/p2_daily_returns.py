@@ -37,7 +37,7 @@ def daily_returns(prices_df: pd.DataFrame) -> pd.DataFrame:
         Each value is that day's close / the day before's close - 1, for that
         stock. The first date has no day before, so its values are NaN.
 
-    Example. F goes from 10 to 20 to 10, KO from 100 to 150 to 75:
+    Example:
         prices_df = pd.DataFrame({"ticker": ["F", "F", "F", "KO", "KO", "KO"],
                                   "date": ["2025-09-02", "2025-09-03", "2025-09-04"] * 2,
                                   "close": [10.0, 20.0, 10.0, 100.0, 150.0, 75.0]})
@@ -48,6 +48,7 @@ def daily_returns(prices_df: pd.DataFrame) -> pd.DataFrame:
         2025-09-02  NaN  NaN
         2025-09-03  1.0  0.5
         2025-09-04 -0.5 -0.5
+    F went from 10 to 20, a return of 1.0, and back to 10, a return of -0.5.
     If KO's first value is 9.0 and not NaN, it was worked out from F's last close.
     """
     raise NotImplementedError  # YOUR WORK: replace this line

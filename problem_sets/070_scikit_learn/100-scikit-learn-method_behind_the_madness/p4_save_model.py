@@ -60,6 +60,15 @@ def save_model(model: Pipeline, path: str) -> None:
 
     Returns:
         Nothing. Afterwards the file at path holds the model.
+
+    Example:
+        X_train = pd.DataFrame({"adv": [1.0, 2.0, np.nan, 8.0, 9.0]})
+        y_train = pd.Series(["small", "small", "small", "large", "large"])
+        model = make_pipeline(
+            SimpleImputer(strategy="median"), PowerTransformer(), SVC()
+        ).fit(X_train, y_train)
+        save_model(model, "model.joblib")
+    returns None, and writes the file model.joblib in the folder you ran it from.
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 
@@ -72,9 +81,14 @@ def load_and_predict(path: str, X: pd.DataFrame) -> np.ndarray:
         X: the rows to predict, in the form the model was trained on.
 
     Returns:
-        One prediction per row of X. For example, for the file the program
-        saves and the first three test stocks, load_and_predict returns
-            ['large' 'small' 'small']
+        One prediction per row of X.
+
+    Example:
+        load_and_predict("model.joblib", pd.DataFrame({"adv": [1.5, 8.5, np.nan]}))
+    returns, for the file that the example of save_model wrote,
+        array(['small', 'large', 'small'], dtype=object)
+    The loaded model still fills a gap with the training median, 5.0, as the
+    model did before it was saved.
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 

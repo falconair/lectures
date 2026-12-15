@@ -37,7 +37,8 @@ def daily_leaderboard(prices_df: pd.DataFrame) -> pd.DataFrame:
 
     Args:
         prices_df: one row per stock per day, with the columns ticker, date and
-            change_pct (how much the stock rose that day, in percent).
+            change_pct (how much the stock rose from its open to its close that day,
+            in percent).
 
     Returns:
         The same rows, in that order.
@@ -45,14 +46,15 @@ def daily_leaderboard(prices_df: pd.DataFrame) -> pd.DataFrame:
     Example:
         prices_df = pd.DataFrame({"ticker": ["KO", "KO", "F", "F"],
                                   "date": ["2025-09-02", "2025-09-03", "2025-09-02", "2025-09-03"],
-                                  "change_pct": [1.5, -0.5, 2.0, 0.25]})
+                                  "change_pct": [1.5, 0.5, 2.0, -0.25]})
         daily_leaderboard(prices_df)
     returns
           ticker        date  change_pct
-        3      F  2025-09-03        0.25
-        1     KO  2025-09-03       -0.50
+        1     KO  2025-09-03        0.50
+        3      F  2025-09-03       -0.25
         2      F  2025-09-02        2.00
         0     KO  2025-09-02        1.50
+    KO comes first on 2025-09-03 and F on 2025-09-02: each day is ordered by its own change_pct.
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 

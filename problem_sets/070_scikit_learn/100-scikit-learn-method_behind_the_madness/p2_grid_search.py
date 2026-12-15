@@ -63,9 +63,13 @@ def tune_pipeline(X_train: pd.DataFrame, y_train: pd.Series) -> GridSearchCV:
         y_train: the size of those stocks, "large" or "small".
 
     Returns:
-        The fitted GridSearchCV. For the program's training stocks,
-        tune_pipeline(X_train, y_train).best_params_ is
-            {'simpleimputer__strategy': 'mean', 'svc__C': 1, 'svc__kernel': 'rbf'}
+        The fitted GridSearchCV.
+
+    Example:
+        search = tune_pipeline(X_train, y_train)
+        search.best_params_
+    returns, for the training stocks of the program,
+        {'simpleimputer__strategy': 'mean', 'svc__C': 1, 'svc__kernel': 'rbf'}
     """
     raise NotImplementedError  # YOUR WORK: replace this line
 
