@@ -1,0 +1,7 @@
+{
+    // AI completion (grey suggested code as you type) is off in this repository:
+    // it would fill in exercises before you have tried them. AI chat stays on.
+    "github.copilot.enable": { "*": false },
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "editor.inlineSuggest.enabled": false
+}

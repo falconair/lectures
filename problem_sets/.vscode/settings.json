@@ -1,0 +1,8 @@
+{
+    // Problem sets are practice in writing code yourself:
+    // AI completion and AI chat are both off when this folder is opened.
+    "chat.disableAIFeatures": true,
+    "github.copilot.enable": { "*": false },
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "editor.inlineSuggest.enabled": false
+}

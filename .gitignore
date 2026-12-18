@@ -2,7 +2,9 @@
 *.joblib
 .ipynb_checkpoints
 .DS_Store
-.vscode
+**/.vscode/*
+!/.vscode/settings.json
+!/problem_sets/.vscode/settings.json
 postcell.conf
 postcell.log
 __pycache__/
